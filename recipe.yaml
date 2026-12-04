@@ -8,10 +8,12 @@ recipe:
 source:
   - git: https://github.com/GStreamer/cerbero.git
     rev: ${{ version }}
+    patches:
+      - patches/x265-portable-arm64.patch
   - path: mpds.cbc
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - staging:

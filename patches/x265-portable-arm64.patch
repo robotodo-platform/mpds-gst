@@ -1,0 +1,42 @@
+--- a/recipes/x265.recipe
++++ b/recipes/x265.recipe
+@@ -41,6 +41,11 @@
+     files_devel = ['%(libdir)s/pkgconfig/x265.pc', 'include/x265.h', 'include/x265_config.h']
+ 
+     def prepare(self):
++        if self.config.target_platform == Platform.LINUX and self.config.target_arch == Architecture.ARM64:
++            self.configure_options += [
++                '-DCMAKE_DISABLE_FIND_PACKAGE_SVE=ON',
++                '-DCMAKE_DISABLE_FIND_PACKAGE_SVE2=ON',
++            ]
+         if self.config.target_platform == Platform.LINUX:
+             # Doesn't use GNUInstallDirs so prefix must be manually fixed
+             self.configure_options.append(f'-DLIB_INSTALL_DIR={self.config.libdir}')
+--- a/recipes/x265-10bit.recipe
++++ b/recipes/x265-10bit.recipe
+@@ -35,6 +35,11 @@
+     # files_libs = ['libx265-10bit']
+ 
+     def prepare(self):
++        if self.config.target_platform == Platform.LINUX and self.config.target_arch == Architecture.ARM64:
++            self.configure_options += [
++                '-DCMAKE_DISABLE_FIND_PACKAGE_SVE=ON',
++                '-DCMAKE_DISABLE_FIND_PACKAGE_SVE2=ON',
++            ]
+         if self.config.target_platform == Platform.ANDROID:
+             self.append_env('CXXFLAGS', '-frtti', '-fexceptions')
+             if self.config.target_arch != Architecture.X86_64:
+--- a/recipes/x265-12bit.recipe
++++ b/recipes/x265-12bit.recipe
+@@ -36,6 +36,11 @@
+     # files_libs = ['libx265-12bit']
+ 
+     def prepare(self):
++        if self.config.target_platform == Platform.LINUX and self.config.target_arch == Architecture.ARM64:
++            self.configure_options += [
++                '-DCMAKE_DISABLE_FIND_PACKAGE_SVE=ON',
++                '-DCMAKE_DISABLE_FIND_PACKAGE_SVE2=ON',
++            ]
+         if self.config.target_platform == Platform.ANDROID:
+             self.append_env('CXXFLAGS', '-frtti', '-fexceptions')
+             if self.config.target_arch != Architecture.X86_64:
